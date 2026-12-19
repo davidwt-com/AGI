@@ -69,7 +69,7 @@
 
 These matter because SciSpace's metadata was copied into existing documents:
 
-- The two "Chernogor, L. F. (2022)" chapters that [`InnateCognitionReport.md`](InnateCognitionReport.md) cites as [20] and [27] are by **Elizabeth S. Spelke**. They are the chapters "Forms" and "Core Knowledge" of her book *What Babies Know* (Oxford University Press, 2022), according to Crossref for DOIs 10.1093/oso/9780190618247.003.0005 and .0006.
+- The two "Chernogor, L. F. (2022)" chapters that [`InnateCognitionReport.md`](InnateCognitionReport.md) cites as [20] and [27] are by **Elizabeth S. Spelke**. They are the chapters "Forms" and "Core Knowledge" of her book *What Babies Know* (Oxford University Press, 2022), according to Crossref for DOIs 10.1093/oso/9780190618247.003.0005 and .0006. This has now been corrected in the report.
 - SciSpace gives "Social Science Research Network" as the venue of Ullman & Tenenbaum [7], which was published in *Annual Review of Developmental Psychology*.
 
 ## References
