@@ -8,6 +8,7 @@ My AGI research and conglomeration of documents, etc.
 - [AGI Design Checklist Revision Plan](docs/AGIDesignChecklistRevisionPlan.md): SciSpace's five-session plan for acting on the review
 - [AGI Design Checklist Reference Verification](docs/AGIDesignChecklistReferenceVerification.md): Claude's SciSpace check of every checklist reference, plus further sources for each principle
 - [Innate Cognition Report](docs/InnateCognitionReport.md): innate human cognition and its implications for AGI
+- [Innate Cognition Reading List](docs/InnateCognitionReadingList.md): Claude's curated, checked reading list from the literature tables behind the report, by checklist section
 - [Milinkovic & Aru: Biological Computationalism (summary)](docs/MilinkovicAruBiologicalComputationalismSummary.md)
 
 See [CLAUDE.md](CLAUDE.md) for conventions AI agents follow in this repo.
