@@ -18,6 +18,18 @@ The object primitive is designed as an **object-file system**: a small set of pe
 
 Built in, as adjustable biases: the set-of-objects structure itself; grouping by common motion; and four expectations from the infant literature (objects persist when hidden, move on continuous paths, stay in one piece, and do not pass through each other), plus the expectation that inert objects move only when something contacts them. Learned: everything about appearance, kinds and materials, and the physical regularities infants acquire later, such as gravity, support and inertia. Every built-in bias has a strength setting that can be set to zero, and the design is not complete until it has been compared with a generic video model given the same data.
 
+## Fit with the shared design work
+
+[`InnateAbilitiesDesignPreliminaries.md`](InnateAbilitiesDesignPreliminaries.md) gives the general reasons for each step and does not need repeating here. Its Part C proposes three pieces of work shared by all six primitives. This design is the first user of each, so it proposes the object version of each as the template for the others:
+
+| Shared work (Preliminaries, Part C) | Object version in this document | What other primitives would add |
+|---|---|---|
+| One simulated world that can stage all the infant paradigms | The staged world and scene generator in §5 | Agents with goals, layouts for reorientation, timed events, a body with contingent feedback |
+| One test harness for violation-of-expectation and preference tests | Paired-surprise scoring with an action read-out (§2.1); the object test module (§7.2) | Their own test modules, scored by the same rule |
+| One ablation protocol for built-in versus learned | The ladder of systems B0–B3 with a strength setting per prior (§3.3), compared by data efficiency (§7.3) | Their own priors, slotted into the same ladder |
+
+The Preliminaries' first open question, "How nativist should the design be?", is answered for objects by running that ladder rather than by choosing in advance.
+
 ## 1. Approaches considered
 
 Three ways of building the primitive were considered. Each is grounded in existing systems.
@@ -244,17 +256,18 @@ The earlier planning in this project put it in one line: "agents are objects tha
 | IntPhys 2019 [37] | VoE on permanence, shape constancy and spatio-temporal continuity, with matched possible/impossible clips | O4 (including shape), O5 | Systems tested at release fell short of humans [37]; V-JEPA above chance [33] |
 | IntPhys 2 [38] | VoE on permanence, immutability, spatio-temporal continuity and solidity in complex synthetic scenes | O4 (including shape), O5, O6 | Most models near chance; humans near perfect [38] (preprint) |
 | InfLevel [41] | Continuity, solidity and gravity, designed after infant studies | O5, O6, O11 | All 10 popular architectures at or near chance [41] |
+| PLATO's VoE dataset [32] | VoE tests of several physical concepts, released with the PLATO model and listed in the Preliminaries as a starting test | To be mapped: the abstract does not list the concepts, so check the paper before assigning O-tests | PLATO learned the concepts only with object-level representations [32] |
 | ADEPT test set [31] | VoE scenarios from developmental psychology, with occlusion | O4, O5, O6 | ADEPT close to people; standard networks worse [31] |
 | Physion [39] | Predicting physical outcomes (collision, stacking, rolling, falling) against human judgements | O6, O11 | Object-centric or state-based models best match people [39] |
 | Physion++ [40] | Inferring mass, friction, elasticity and deformability from motion, then predicting | O11 (properties) | All models far behind humans [40] |
 | CATER-based permanence [36] | Localising targets that are visible, occluded, contained or carried | O4, O8 | [36] |
 | CoreCognition [42] | 12 core-knowledge concepts, including object permanence, for multimodal language models | O4 and others | Models do worse on core concepts than on harder tasks [42] |
 
-**Gaps.** No existing benchmark found covers O1 (unity from common motion), O2, O3 (cohesion: splitting and merging; "shape constancy" and "immutability" test whether a hidden object keeps its shape, which is O4), O9 (the tracking-limit curve), O10 (objects versus substances), O12 (surprise-driven exploration), or the controlled-rearing variants. These need a new test suite, built with the same matched-pair method.
+**Gaps.** No existing benchmark found covers O1 (unity from common motion), O2, O3 (cohesion: splitting and merging; "shape constancy" and "immutability" test whether a hidden object keeps its shape, which is O4), O9 (the tracking-limit curve), O10 (objects versus substances), O12 (surprise-driven exploration), or the controlled-rearing variants. These need new tests, built with the same matched-pair method (§7.2).
 
-### 7.2 New test suite
+### 7.2 Object module of the shared test harness
 
-**Design call.** Build an "Object Primitive Test Suite" covering O1–O12 in one scene generator, with matched pairs, held-out objects, the action read-outs, and the four controlled-rearing worlds. Where an O-test copies an infant experiment, the scene follows the published procedure as closely as a simulator allows, so that machine and infant results can be compared directly, as BIB did for agents (see [`InnateCapabilityImplementations.md`](InnateCapabilityImplementations.md) §2).
+**Design call.** Build the object module of the shared test harness (Preliminaries, Part C), covering O1–O12 in the shared scene generator, with matched pairs, held-out objects, the action read-outs, and the four controlled-rearing worlds. Where an O-test copies an infant experiment, the scene follows the published procedure as closely as a simulator allows, so that machine and infant results can be compared directly, as BIB did for agents (see [`InnateCapabilityImplementations.md`](InnateCapabilityImplementations.md) §2).
 
 ### 7.3 What gets reported
 
@@ -289,7 +302,7 @@ For every system in the ladder (§3.3) and every data budget (§5.3): pass/fail 
 
 - The choice of physics engine and renderer, and of encoder and dynamics architectures within approach B. A ready starting point for perception is the joint SAVi / SAVi++ code release [24, 25] (JAX, Apache-2.0 licence, with configurations for training on MOVi). The repository was archived (made read-only) by Google, and its last change was in February 2023, so it is a reference implementation to fork, not a maintained library.
 - The exact prior loss terms and the values of *soft* and *strong*.
-- The scene generator for the new test suite.
+- The scene generator, as the first part of the shared simulated world (Preliminaries, Part C).
 - Compute budget, and the human-baseline studies needed to set the pass thresholds properly.
 
 ## References
