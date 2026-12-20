@@ -17,6 +17,7 @@ Current documents:
 - `docs/InnateCognitionReport.md`: report on innate human cognition and what it implies for AGI
 - `docs/InnateCognitionReadingList.md`: Claude's curated reading list from the SciSpace literature tables behind the report
 - `docs/InnateCapabilityImplementations.md`: Claude's survey of computing implementations (models, systems, benchmarks) of each innate capability
+- `docs/InnateAbilitiesDesignPreliminaries.md`: Claude's plan of the preliminary steps before designing each innate primitive
 - `docs/ObjectPrimitiveDesign.md`: Claude's design proposal for the object primitive of checklist §1
 - `docs/MilinkovicAruBiologicalComputationalismSummary.md`: summary of Milinkovic & Aru (2025)
 

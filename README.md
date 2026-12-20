@@ -10,6 +10,7 @@ My AGI research and conglomeration of documents, etc.
 - [Innate Cognition Report](docs/InnateCognitionReport.md): innate human cognition and its implications for AGI
 - [Innate Cognition Reading List](docs/InnateCognitionReadingList.md): Claude's curated, checked reading list from the literature tables behind the report, by checklist section
 - [Innate Capability Implementations](docs/InnateCapabilityImplementations.md): Claude's survey of computing systems, models and benchmarks that implement each innate capability
+- [Innate Abilities Design Preliminaries](docs/InnateAbilitiesDesignPreliminaries.md): Claude's plan of the preliminary steps before designing each innate primitive
 - [Object Primitive Design](docs/ObjectPrimitiveDesign.md): Claude's design proposal for the object primitive (checklist §1): pass/fail tests, built-in versus learned, representation, training world, interfaces and benchmarks
 - [Milinkovic & Aru: Biological Computationalism (summary)](docs/MilinkovicAruBiologicalComputationalismSummary.md)
 
