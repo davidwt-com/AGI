@@ -5,7 +5,7 @@
 ## How to read this document
 
 - **What it designs.** The object capability: the engineered ability behind the first item of §1 of [`AGIDesignChecklist.md`](AGIDesignChecklist.md), *"Object representation: Track objects as persistent entities with boundaries, continuity, cohesion, and approximate physical behavior."* The checklist calls its §1 items "primitives"; this project builds each as a *capability* with its own project, as set out in [`CapabilityArchitecture.md`](CapabilityArchitecture.md). Objects come first because they have the most evidence and the most prior engineering ([`InnateCapabilityImplementations.md`](InnateCapabilityImplementations.md) §1), and because the agent and numerical capabilities build on object records.
-- **How it relates to the earlier documents.** [`InnateAbilitiesDesignPreliminaries.md`](InnateAbilitiesDesignPreliminaries.md) gives seven steps before each design, and the architecture changes two of them: Step 2 ("built in or learned") becomes the lower layer's starting providers, and Step 5 ("interfaces") becomes the upper contract. This document does not repeat the reasoning of either; it applies both to objects. Section 7 of the architecture lists the changes it asked of this design, all of which are made here.
+- **How it relates to the earlier documents.** [`InnateAbilitiesDesignPreliminaries.md`](InnateAbilitiesDesignPreliminaries.md) gives seven steps before each design, and the architecture changes two of them: Step 2 ("built in or learned") becomes the lower layer's starting providers, and Step 5 ("interfaces") becomes the upper contract. This document does not repeat the reasoning of either; it applies both to objects. Section 7 of the architecture lists the changes it asked of this design, all of which are made here. The architecture also gives each capability its own project (§5.4 there): until the object capability's project is set up, this design lives here; when it is, the design moves there and this repository keeps a link.
 - **How it is organised**, by the architecture's three parts (§2 there):
 
   | Part of the capability | Sections here |
@@ -32,12 +32,14 @@ The object capability is designed as an **object-file system**: a small set of p
 - **Upper layer.** A versioned contract of records, events, queries, commands and feedback, with uncertainty and provenance on every value and nothing that reveals whether a value came from the innate or a learned provider.
 - **Measurement.** Every lower-layer configuration is compared with a generic video model given the same data, to find which configuration learns fastest. The comparison sets the configuration; it no longer gates the design.
 
-## Fit with the shared projects
+## Fit with the shared project
 
-The architecture (§5.2 there) lists the shared projects every capability uses. This design is the first user of each, so it proposes the object version as the template:
+The architecture (§5.2 there) puts the concepts and code every capability uses into one separate shared project. This design is the first user of each of its pieces, so it proposes the object version as the template:
 
-| Shared project | Object version in this document | What other capabilities would add |
+| Piece of the shared project | Object version in this document | What other capabilities would add |
 |---|---|---|
+| Shared concepts (layers, providers, L-stages, conventions) | Used as defined in the architecture; nothing object-specific is added | – |
+| Common types and libraries | The object record (§4.1) and its events are the first concrete record and event types; they should be written on the shared base types, not as one-offs | Their own record types on the same base |
 | Integration substrate (blackboard and event stream) | The records and events of the upper contract (§6.1) are what the object capability writes there | Their own records and events |
 | Contract registry | Upper contract v0.1 (§6.1) and the lower-layer prior list (§3.1) | Their own contracts |
 | Simulated world | The staged world and scene generator in §5 | Agents with goals, layouts for reorientation, timed events, a body with contingent feedback |
@@ -63,7 +65,7 @@ Three ways of building the object core were considered. Each is grounded in exis
 
 ## 2. Behavioural specification
 
-Each test below names the behaviour, the infant or animal evidence for it, how to run it on a machine, and what counts as a pass. Tests O1–O7 are the expectations the innate provider supplies as soft priors (§3). O8–O12 test things that should be *learned* or that connect the capability to the rest of the system.
+Each test below names the behaviour, the infant or animal evidence for it, how to run it on a machine, and what counts as a pass. Tests O1–O7 are the expectations the innate provider supplies (§3): O1–O2 through the structural prior of grouping by common motion, O3–O7 as soft priors. O8–O12 test things that should be *learned* or that connect the capability to the rest of the system.
 
 ### 2.1 How every test is scored
 
@@ -86,7 +88,7 @@ Each test below names the behaviour, the infant or animal evidence for it, how t
 | O8 | **Individuation by path, not features.** Identical-looking objects are told apart by where they are and how they move. | 10-month-olds use spatiotemporal information, but not property or kind information, to decide how many objects there are; kind information is used from about 12 months [6]. This timing is contested: some studies find property information used earlier. Adults track several identical moving targets at once [8]. | (a) Two identical balls appear at once on either side of a screen: expect two. (b) Track 1–5 identical objects that move among each other and behind occluders; at the end, point to the originals. (c) Xu & Carey's kind-change task [6]: a duck goes behind a screen and a truck comes out. | (a) Paired surprise if only one is revealed. (b) Accuracy reported against the number of objects (see O9). (c) Not pass/fail: reported, to show how much the system leans on appearance (§4.4). |
 | O9 | **A small tracking limit.** Precise tracking of hidden individuals works for small sets and fails above a limit. | Infants track hidden objects only up to about 3 in choice, discrimination and search tasks; rhesus monkeys up to about 4 [9]. Above the limit infants fail outright, even on comparisons as easy as 1 versus 4 [9]. | O8(b) and a hide-and-search task with 1–6 hidden objects, including the 1-versus-4 choice. | Not pass/fail, because in B1–B3 the limit is a setting (§4.2): what is reported is whether the system's behaviour *above* the limit looks like the infant pattern, and, for the no-bias baseline B0, whether any limit appears at all. **Design call:** at least 3 hidden objects must be tracked to the O4 standard. |
 | O10 | **Objects versus substances.** Rigid, cohesive things are tracked as individuals; sand and liquids are not, and have different expectations. | 8-month-olds tracked rigid objects in a 1+1 addition task but failed with portions of sand [10]. 5-month-olds expect solids and liquids to behave differently when poured or pushed through [11]. | (a) The O8(a) task with piles of sand instead of balls. (b) A cup is tipped: solids should tumble out together, liquids pour. | (a) No individual-level surprise for sand. (b) Paired surprise in both directions. |
-| O11 | **Learned regularities.** Support, gravity and inertia are *learned*, from experience, not built in. | Infants reason by continuity and solidity before they reason by gravity or inertia [3]. They group events into categories (occlusion, containment, covering) and learn which variables matter in each [12]. | VoE tests of unsupported objects falling, and of a moving object's speed staying constant, run at checkpoints through training. The training world withholds these regularities at first (§5.1, stage 1a) and introduces them later (stage 1b). | **The test is a learning curve.** Pass if the system is near chance at the end of stage 1a, when it has passed O3–O6 but has not seen the regularity, and passes after stage 1b, within the data budget in §5.3. Passing at the end of stage 1a would mean the regularity leaked into a built-in bias. |
+| O11 | **Learned regularities.** Support, gravity and inertia are *learned*, from experience, not supplied by the innate provider. | Infants reason by continuity and solidity before they reason by gravity or inertia [3]. They group events into categories (occlusion, containment, covering) and learn which variables matter in each [12]. | VoE tests of unsupported objects falling, and of a moving object's speed staying constant, run at checkpoints through training. The training world withholds these regularities at first (§5.1, stage 1a) and introduces them later (stage 1b). | **The test is a learning curve.** Pass if the system is near chance at the end of stage 1a, when it has passed O3–O6 but has not seen the regularity, and passes after stage 1b, within the data budget in §5.3. Passing at the end of stage 1a would mean the regularity leaked into the innate provider. |
 | O12 | **Surprise drives exploration.** After a violation, the system attends to, explores and learns about the object that violated its expectation. | 11-month-olds explored and learned more about objects that had violated solidity or support, and their exploration matched the kind of violation [13]. | After an O6 or O11 violation, the system is free to act. Measure (a) time spent acting on the violating object versus a control object, (b) whether actions test the violated property (for example, banging a "pass-through" object on a surface). | Both measures above the control; (b) judged against a list of property-relevant actions. |
 
 **A note on O1 and O2.** Here the final displays necessarily differ between the "one object" and "two objects" reveals, so the pairs cannot be built from identical frames. As in the infant studies [2], the pairs are counterbalanced instead: each final display appears as the possible outcome after one kind of motion (ends moving together) and as the impossible outcome after the other (ends moving separately), so each display is equally novel across conditions.
@@ -109,9 +111,9 @@ The three kinds of prior follow the architecture (§4.1 there). The evidence col
 | Structural | Grouping by common motion, as a learning signal for perception | On | Learned grouping cues (appearance, depth) added alongside | Infant unity and boundedness come from motion [1, 2]. EISEN learns to segment real images from "Spelke objects", material that moves together [27]. |
 | Parametric | Strengths λ_persist, λ_continuity, λ_cohesion, λ_solidity, λ_contact | *soft* (§3.5) | Calibrated from experience at L1 | Persistence, continuity, cohesion and solidity are present early in infants [3, 4, 5, 47] and, for permanence, in newborn chicks without visual experience of occlusion [18]; but see [19] on the role of experience. Contact: [1]. |
 | Parametric | Appearance weight in association, w_appearance (§4.4) | Low | Learned | Infants individuate by path before kind [6] |
-| Predictive | "What happens next" for each record | Hand-written rules: hidden objects persist where they were, move continuously, keep their shape, do not interpenetrate, and stay still unless contacted | The learned dynamics model (§4.4 step 3), first as a residual correction (L2), later leading (L3) | As above |
+| Predictive | The expectations the tracker enforces for each record (O3–O7) | Hand-written rules: hidden objects persist where they were, move continuously, keep their shape, do not interpenetrate, and stay still unless contacted | A learned model of the same expectations, distilled from the core's dynamics model; first as a bounded residual correction to the rules (L2), later leading (L3) | As above |
 
-**Not in the lower layer at all.** Appearance, shape, parts, kinds and categories, and the physical regularities infants acquire over the first year (gravity, support, inertia, mass, friction) are learned by the core and by the learned providers from the start. Young infants do not yet reason by gravity or inertia [3], they learn physical variables event category by event category [12], and Physion++ shows such properties must be inferred from motion [40]; generic networks learn object categories from a child's video [C34]. Test O11 checks that none of these leaks into the innate provider.
+**Learned in the core from L0.** The core's encoder and its dynamics model (§4.4) learn at every stage, including L0; the stages govern only what the lower layer supplies. So appearance, shape, parts, kinds and categories, and the physical regularities infants acquire over the first year (gravity, support, inertia, mass, friction) are learned by the core from the start, with the innate priors acting on the dynamics model as regularisers (§3.2). Once trained, the core's appearance and kind models are the first candidates to be offered back to the lower layer as learned providers, for example to set w_appearance at L1, as the architecture's catalogue lists (§6 there). Young infants do not yet reason by gravity or inertia [3], they learn physical variables event category by event category [12], and Physion++ shows such properties must be inferred from motion [40]; generic networks learn object categories from a child's video [C34]. Test O11 checks that none of these leaks into the innate provider.
 
 **For design.** The innate provider follows the developmental evidence closely: what appears earliest and in newborn animals goes in first; what infants acquire over the first year is left to learning. That is an interpretation, and the evidence has known weaknesses (§8.1). Under the architecture, a weakness in the evidence is a reason to move a prior to a learned provider sooner, not a reason to redesign.
 
@@ -136,7 +138,7 @@ The stages are the architecture's L0–L4 (§4.4 there). For the object capabili
 | **L3. Learned first** | The learned dynamics model leads; the innate rules act as regulariser and fallback. Capacity and overflow policy may switch among pre-approved options | After L2 passes every upper-contract test unchanged |
 | **L4. Rewritten** | A new innate provider distilled from the learned one by compression, as in the "genomic bottleneck" work, where compressed networks performed well before any training [43] | Human-reviewed, as the architecture requires |
 
-At every stage the innate provider stays runnable, the upper contract (§6.1) must pass the same tests, and strong disagreement between the innate rules and the learned dynamics is published as a `prior_uncertain` event without naming either provider (architecture §4.4, rule 3).
+Each stage change is a release: it ships only after the stage's tests pass, and it can be rolled back (architecture §4.4). At every stage the innate provider stays runnable, the upper contract (§6.1) must pass the same tests, and strong disagreement between the innate rules and the learned dynamics is published as a `prior_uncertain` event without naming either provider (architecture §4.4, rule 3).
 
 ### 3.4 Training conditions
 
@@ -173,6 +175,7 @@ Each tracked object has one record (an "object file" [7], or "slot" [23]). Propo
 |---|---|---|
 | `id` | Persistent identity token, kept for the record's whole life | Core (structural prior, §3.1) |
 | `status` | One of: visible, occluded, contained, carried, held by self, gone | Inferred; the occluded / contained / carried split follows Shamsian et al. [36] |
+| `agent`, `self` | Flags, each with a confidence | Set only from feedback by the agent and self/world capabilities (§6.2) |
 | `existence` | Probability that the object still exists | Dynamics model with persistence prior |
 | `pose` | 3D position and orientation, with uncertainty | Perception, then dynamics |
 | `velocity` | Linear and angular, with uncertainty | Dynamics |
@@ -200,7 +203,7 @@ O9 reports which pattern each setting produces.
 
 ### 4.3 Substances
 
-Sand, liquids and similar stuff get a second record type with no individual identity: a region with an amount and a material latent. Whether something gets an object record or a substance record is decided from whether it moves cohesively [10, 11]. The two record types are built in; which one applies is learned from motion.
+Sand, liquids and similar stuff get a second record type with no individual identity: a region with an amount and a material latent. Whether something gets an object record or a substance record is decided from whether it moves cohesively [10, 11]. The two record types are a structural prior from the lower layer (§3.1); which one applies is learned from motion.
 
 ### 4.4 The processing loop
 
@@ -210,7 +213,7 @@ At each time step:
 2. **Associate.** Slot candidates are matched to existing records by predicted pose and, with a separate weight w_appearance, by appearance. Path dominates by default; w_appearance starts low and is learned, so that the system can show the infant shift from path-based to kind-based individuation [6], which O8(c) measures. Setting w_appearance to 0 gives a purely spatiotemporal tracker. Keeping unmatched records alive is the direct fix for the SAVi++ failure noted in §1, where a slot whose object has left view is taken over by another object [25]. Unmatched candidates start new records. Records with no match are *not* deleted: their status changes to occluded (or contained or carried, if a relation explains the disappearance), and their belief is advanced by the dynamics model.
 3. **Predict.** A dynamics model over records and relations predicts the next state of every record, visible or not. A slot-based transformer such as SlotFormer [30] or a graph network [29] is the default. The O3–O7 priors act here and in step 2 (§3.2).
 4. **Compare.** The predicted and observed states are compared, and **surprise** is computed per record as the negative log-likelihood of what was observed under the predicted belief. A record with no matching observation where one was predicted (O4), or an observation where no record predicted one (O5), also produces surprise.
-5. **Update.** Beliefs are updated from the observation. The total surprise and the per-record surprises are published to other modules (§6).
+5. **Update.** Beliefs are updated from the observation. The total surprise and the per-record surprises are published to other capabilities through the upper contract (§6).
 
 **For design.** Per-record surprise is the main thing this design adds over approach A. A generic predictor gives one surprise value for the whole scene; this design says *which* object broke an expectation, which O12, the agent capability and checklist §4 all need.
 
@@ -255,8 +258,8 @@ This is the object capability's integration contract in the architecture's five 
 
 | Kind | Items |
 |---|---|
-| **Records** | Object records with the fields in §4.1: `id`, `status`, `existence`, `pose`, `velocity`, `extent`, `appearance`, `kind`, `physical`, `last_seen`, `provenance`. Substance records (§4.3). Relation edges: contact, support, containment, occlusion, part-of |
-| **Events** | `appeared(id)`, `occluded(id)`, `reappeared(id)`, `contacted(id, id)`, `split(id)`, `merged(id, id)`, `violated(id, expectation, amount)` with per-record surprise, `overflow(location)` when a hidden set exceeds K_hidden, and `prior_uncertain(id)` when the lower layer's providers disagree strongly (§3.3) |
+| **Records** | Object records with the fields in §4.1: `id`, `status`, `agent`, `self`, `existence`, `pose`, `velocity`, `extent`, `appearance`, `kind`, `physical`, `last_seen`, `provenance`. Substance records (§4.3). Relation edges: contact, support, containment, occlusion, part-of |
+| **Events** | `appeared(id)`, `occluded(id)`, `reappeared(id)`, `contacted(id, id)`, `split(id)`, `merged(id, id)`, `violated(id, expectation, amount)` with per-record surprise, where `expectation` is drawn from an open list that includes learned expectations (support, gravity, inertia, and any later ones) as well as persistence, continuity, cohesion, solidity and contact, `overflow(location)` when a hidden set exceeds K_hidden, and `prior_uncertain(id)` when the lower layer's providers disagree strongly (§3.3) |
 | **Queries** | `get(id)` → the record's current belief. `find(description)` → records matching a partial description, for language and joint attention. `predict(actions, horizon)` → predicted future records given the system's own planned actions |
 | **Commands** | `attend(id)` → track this record at higher precision. `imagine(edited records, horizon)` → roll the dynamics forward from an edited state without touching the live records |
 | **Feedback** | `mark_agent(id)` from the agent capability (§6.2); `mark_self(id)` from the self/world capability; kind labels from category learning (§6.3); corrections from higher-level causal models |
@@ -264,18 +267,18 @@ This is the object capability's integration contract in the architecture's five 
 **Rules carried over from the architecture (§3.2 there).**
 
 - Every published value carries uncertainty, and confidences are calibrated: the object test suite (§7.2) includes calibration tests, for example that pose beliefs at 80% confidence contain the true pose about 80% of the time in simulation.
-- Every value carries `provenance`: observed, inferred while hidden, received from another capability, or imagined. Provenance never says whether the innate or a learned provider produced a value. In `violated`, `expectation` names *which* expectation was broken (persistence, continuity, cohesion, solidity, contact), not which provider holds it.
+- Every value carries `provenance`: observed, inferred while hidden, received from another capability, or imagined. Provenance never says whether the innate or a learned provider produced a value. In `violated`, `expectation` names *which* expectation was broken, not which provider holds it, and the list is open so that its values do not reveal the innate set.
 - New items found useful by learning (for example, a learned latent that predicts how an object will break) enter through the architecture's `experimental` section and versioning process (§3.4 there), not by editing this table.
 
 ### 6.2 To the other §1 capabilities
 
 The earlier planning in this project put it in one line: "agents are objects that have goals, numbers count objects, and time puts events in order." The proposed connections:
 
-- **Agent.** An agent is, first, an object record. The contact-causality prior (O7) is what separates the two: when a record starts, stops or turns without contact, the object capability raises a `violated(id, contact)` event, and the agent capability decides whether that record is a self-propelled agent. If so, it sends `mark_agent(id)` as feedback, the record is flagged as an agent, and O7 surprise is no longer applied to it. Until the agent capability exists, its stub (architecture §5.1) uses a stand-in rule (**design call**): a record is flagged as an agent after two or more self-started movements, and never on a record already established as inert by contact-only motion. Agents' goals and actions are the agent capability's business; their bodies are tracked here.
+- **Agent.** An agent is, first, an object record. The contact-causality prior (O7) is what separates the two: when a record starts, stops or turns without contact, the object capability raises a `violated(id, contact, amount)` event, and the agent capability decides whether that record is a self-propelled agent. If so, it sends `mark_agent(id)` as feedback, the record is flagged as an agent, and O7 surprise is no longer applied to it. Until the agent capability exists, its stub (architecture §5.1) uses a stand-in rule (**design call**): a record is flagged as an agent after two or more self-started movements, and never on a record already established as inert by contact-only motion. Agents' goals and actions are the agent capability's business; their bodies are tracked here.
 - **Number.** Precise small-number tracking of hidden objects is the number of hidden records held as individuals, up to K_hidden (O9); visible small sets are read from the visible records, following the "object-tracking" core system [9]. The approximate number system for larger sets is *not* the object capability's job: it reads sets that exceed K_hidden as ensembles. This gives the numerical capability the small-number mechanism that [`InnateCapabilityImplementations.md`](InnateCapabilityImplementations.md) §4 found missing.
 - **Spatial.** Object poses are held in the frame the spatial capability provides (egocentric, and allocentric once a map exists). Large fixed objects serve the spatial capability as landmarks. Spelke & Lee describe two separate core geometry systems, one for the layout of places and one for the shapes of small objects [45]; the object capability owns the second.
 - **Temporal.** Object events (occluded, reappeared, contacted) are time-stamped and passed to the temporal capability, where they are natural candidates for event boundaries, as in event-segmentation models [Impl. 23].
-- **Self/world.** The system's own body is tracked as a set of object records whose motion is predicted from its own motor commands; records whose motion follows those commands with a consistent delay are labelled self, as in robot self-detection [46]. The `held by self` status comes from this.
+- **Self/world.** The system's own body appears as object records like anything else. The self/world capability, which owns the forward model of the body (architecture §6), compares those records' motion with the motor commands; when a record's motion follows the commands with a consistent delay, as in robot self-detection [46], it sends `mark_self(id)` as feedback. The object capability sets the record's `self` flag, and the `held by self` status follows from contact with a self record.
 
 ### 6.3 To checklist §2–7
 
@@ -314,11 +317,11 @@ The earlier planning in this project put it in one line: "agents are objects tha
 
 ### 7.3 What gets reported
 
-For every configuration in the ablation protocol (§3.5) and every data budget (§5.3): pass/fail and paired accuracy on each O-test and benchmark; the O9 accuracy-by-set-size curve; the O11 learning curves; and **data efficiency**, the smallest budget at which each test is passed. The last is the one that answers the checklist's open question, in the sense of Chollet's skill-acquisition efficiency [C44].
+For every configuration in the ablation protocol (§3.5) and every data budget (§5.3): pass/fail and paired accuracy on each O-test and benchmark; the O9 accuracy-by-set-size curve; the O11 learning curves; **robustness**, as the O-test results in each controlled-rearing world (§5.2) and the change in every O-test and contract test when a stage changes; and **data efficiency**, the smallest budget at which each test is passed. The last is the one that answers the checklist's open question, in the sense of Chollet's skill-acquisition efficiency [C44].
 
 ### 7.4 When the first release is done
 
-**Design call.** Version 1 of the object capability is its L0 release. It is done when configuration B2 passes O1–O8 and O10–O12 in simulation, O9 has been reported, the upper contract's conformance and calibration tests pass, and every configuration in §3.5 has been run at every data budget. Results on naturalistic video (stage 3) are reported but are not required to pass, because slot models are known to lose accuracy on cluttered real video [26]. Passing on real video is a goal for a later release, alongside stages L1 and L2.
+**Design call.** Version 1 of the object capability is its L0 release. It is done when configuration B2 passes O1–O8 and O10–O12 in simulation, O9 has been reported, the upper contract's conformance and calibration tests pass, and every L0 configuration in §3.5 (B0, B1, B2, B3 and C-ref) has been run at every data budget. Results on naturalistic video (stage 3) are reported but are not required to pass, because slot models are known to lose accuracy on cluttered real video [26]. Passing on real video is a goal for a later release, alongside stages L1 and L2.
 
 ## 8. Risks and open questions
 
@@ -347,13 +350,13 @@ The architecture asks every capability project for the same deliverables (§5.1 
 
 | Deliverable | In this document | Still to do |
 |---|---|---|
-| **Charter** | "What it designs" (top) and the checklist item; non-goals: agents' goals, approximate number for large sets, maps (§6.2) | A one-page charter in the capability's own folder, if the architecture's per-capability folders are adopted (architecture §5.4) |
+| **Charter** | "What it designs" (top) and the checklist item; non-goals: agents' goals, approximate number for large sets, maps (§6.2) | A one-page charter, written when the object capability's own project is set up (architecture §5.4) |
 | **Upper contract** | Version 0.1 (§6.1) | Typed schemas, registered in the contract registry |
-| **Stub** | – | **Design call:** a stub that fills object records straight from the simulator's true state, with made-up but calibrated uncertainty, so that the agent, numerical and other capabilities can be built against the contract before perception works |
-| **Lower contract** | The prior list (§3.1) | Typed schema |
+| **Stub** | – | **Design call:** a stub of the whole upper contract, built on the simulator's true state: it fills records (with made-up but calibrated uncertainty), emits events computed from the true state, answers `get` and `find`, answers `predict` and `imagine` with a constant-velocity rule, and accepts feedback. It lets the agent, numerical and other capabilities be built against the contract before perception works |
+| **Lower contract** | The prior list (§3.1), as version 0.1 | Typed, versioned schema, registered like the upper contract |
 | **Innate provider v1** | §3.1–§3.2, with the evidence for each prior | Implementation, and the *soft* and *strong* λ values |
 | **Core** | §4 | Choice of encoder and dynamics architecture within approach B; the exact prior loss terms |
-| **Test suite** | Behavioural tests O1–O12 (§2), calibration tests (§6.1), the object module of the shared harness (§7.2) | Upper-contract conformance tests; stage tests for L1–L3 |
+| **Test suite** | Behavioural tests O1–O12 (§2), calibration tests (§6.1), the object module of the shared harness (§7.2) | Upper-contract conformance tests; stage tests for every stage in the plan, L0 to L4 |
 | **Stage plan** | §3.3 | Dates and bounds for each stage |
 
 Also left to the builder:
