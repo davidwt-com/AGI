@@ -40,7 +40,7 @@ The architecture (§5.2 there) puts the concepts and code every capability uses 
 |---|---|---|
 | Shared concepts (layers, providers, L-stages, conventions) | Used as defined in the architecture; nothing object-specific is added | – |
 | Common types and libraries | The object record (§4.1) and its events are the first concrete record and event types; they should be written on the shared base types, not as one-offs | Their own record types on the same base |
-| Integration substrate (blackboard and event stream) | The records and events of the upper contract (§6.1) are what the object capability writes there | Their own records and events |
+| Integration substrate (a blackboard and event stream, as David decided on 2026-12-21) | The records and events of the upper contract (§6.1) are what the object capability writes there | Their own records and events |
 | Contract registry | Upper contract v0.1 (§6.1) and the lower-layer prior list (§3.1) | Their own contracts |
 | Simulated world | The staged world and scene generator in §5 | Agents with goals, layouts for reorientation, timed events, a body with contingent feedback |
 | Test harness | Paired-surprise scoring with an action read-out (§2.1); the object test module (§7.2) | Their own test modules, scored by the same rule |
@@ -343,6 +343,7 @@ For every configuration in the ablation protocol (§3.5) and every data budget (
 1. Is a simulated world acceptable as the main training world, with real video only for transfer, or should real-world data come first?
 2. Should the design aim for human-like *limits* (such as K_hidden = 3 and the human-like overflow policy) or for the best possible engineering performance? This document follows human limits by default.
 3. The genomic-bottleneck route [43] is now the object capability's stage L4 (§3.3). Should L4 be planned for the object capability early, or wait until several capabilities have reached L3?
+4. The architecture names the object capability as the first candidate for its own project once this design fits the architecture (architecture §8.2). Should that project, and the shared project it depends on (architecture §5.2), be set up now, with this design moving there?
 
 ## 9. Project deliverables and what is left to the builder
 

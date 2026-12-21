@@ -18,6 +18,7 @@ Current documents:
 - `docs/InnateCognitionReadingList.md`: Claude's curated reading list from the SciSpace literature tables behind the report
 - `docs/InnateCapabilityImplementations.md`: Claude's survey of computing implementations (models, systems, benchmarks) of each innate capability
 - `docs/InnateAbilitiesDesignPreliminaries.md`: Claude's plan of the preliminary steps before designing each innate primitive
+- `docs/CapabilityArchitecture.md`: Claude's architecture for capability projects (upper integration layer, lower innate-then-learned layer)
 - `docs/ObjectCapabilityDesign.md`: Claude's design proposal for the object capability (checklist §1), fitted to the capability architecture
 - `docs/MilinkovicAruBiologicalComputationalismSummary.md`: summary of Milinkovic & Aru (2025)
 
