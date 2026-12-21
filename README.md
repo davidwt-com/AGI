@@ -11,7 +11,7 @@ My AGI research and conglomeration of documents, etc.
 - [Innate Cognition Reading List](docs/InnateCognitionReadingList.md): Claude's curated, checked reading list from the literature tables behind the report, by checklist section
 - [Innate Capability Implementations](docs/InnateCapabilityImplementations.md): Claude's survey of computing systems, models and benchmarks that implement each innate capability
 - [Innate Abilities Design Preliminaries](docs/InnateAbilitiesDesignPreliminaries.md): Claude's plan of the preliminary steps before designing each innate primitive
-- [Feature Architecture](docs/FeatureArchitecture.md): Claude's proposal for building each innate ability as a feature project with an upper integration layer and a lower innate-then-learned layer
+- [Capability Architecture](docs/CapabilityArchitecture.md): Claude's proposal for building each innate ability as a capability project with an upper integration layer and a lower innate-then-learned layer
 - [Milinkovic & Aru: Biological Computationalism (summary)](docs/MilinkovicAruBiologicalComputationalismSummary.md)
 
 See [CLAUDE.md](CLAUDE.md) for conventions AI agents follow in this repo.
