@@ -192,9 +192,18 @@ Other capabilities would see the same object records throughout.
 
 **Torchx is the native Windows option for route 1.** It runs Nx on LibTorch, PyTorch's C++ library, and offers builds for the CPU and for NVIDIA GPUs through CUDA [30]. Nx code can move between it and EXLA by configuration, but the two don't always give identical results: Torchx documents differences in rounding, unsigned integers and type conversion [32]. We haven't compared their speed.
 
+**How well WSL2 suits GPU learning.** The evidence is thin, and we have measured nothing.
+
+- **Speed.** In NVIDIA's own tests from August 2021, on an RTX 6000, a long-running Blender render was within 1% of native Linux, and a sequence-alignment benchmark chosen as a worst case reached at least 90%. Neither is a learning workload. The same article ran a small PyTorch training example and says smaller workloads lose more, "more pronounced on WSL2" [33]. We found no recent training benchmark with a published method.
+- **Memory limits.** NVIDIA's guide says pinned system memory is limited, so some deep learning training workloads may exceed it. Full managed memory and concurrent CPU/GPU access aren't supported [34].
+- **Several GPUs.** The guide says that Docker containers on WSL2 can't be given specific GPUs, only all of them [34].
+- **Support status.** JAX, which also compiles through XLA, lists NVIDIA and AMD GPU support on WSL2 as experimental [35]. That is JAX's status, not EXLA's. EXLA's binaries project says only that Windows is supported through WSL [7].
+
+**Suggested use (design call):** WSL2 for development and small training runs; native Linux for long or heavy training and for work across several GPUs.
+
 **Rules (design calls):**
 
-1. **Develop, train and release against Linux.** Automated tests run there first.
+1. **Release against native Linux.** Automated tests run there first.
 2. **Keep the Nx backend a configuration setting.** Capability code never names EXLA or Torchx directly.
 3. **Test the non-learning parts on native Windows too,** so that compatibility doesn't quietly break.
 4. **On Windows, choose between EXLA in WSL and Torchx natively** by measuring both on the actual machine. Heavy training goes to a Linux server through route 4 either way.
@@ -288,3 +297,9 @@ All web sources were accessed on 2026-12-26. They are software documentation and
 [31] Erlang/OTP, *Building Erlang/OTP on Windows*. URL: https://github.com/erlang/otp/blob/master/HOWTO/INSTALL-WIN32.md
 
 [32] Torchx documentation, module `Torchx.Backend`. URL: https://github.com/elixir-nx/nx/blob/main/torchx/lib/torchx/backend.ex
+
+[33] NVIDIA Technical Blog. *Leveling up CUDA performance on WSL2 with new enhancements*. 2021-08-10. URL: https://developer.nvidia.com/blog/leveling-up-cuda-performance-on-wsl2-with-new-enhancements
+
+[34] NVIDIA. *CUDA on WSL User Guide*, "Known Limitations". URL: https://docs.nvidia.com/cuda/wsl-user-guide/index.html
+
+[35] JAX documentation, *Installation*, supported platforms table. URL: https://docs.jax.dev/en/latest/installation.html
