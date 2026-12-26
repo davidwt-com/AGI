@@ -1,0 +1,56 @@
+# IDEs and editors
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Erlang (rebar3, EUnit, Common Test, Dialyzer)
+# rebar.lock is deliberately not ignored: commit it.
+_build/
+_checkouts/
+.rebar3/
+.eunit/
+ebin/
+*.beam
+*.o
+*.plt
+erl_crash.dump
+rebar3.crashdump
+.erlang.cookie
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+
+# Build output
+build/
+dist/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Logs and temporary files
+*.log
+*.tmp
+tmp/
