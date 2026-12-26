@@ -11,6 +11,21 @@
 Thumbs.db
 desktop.ini
 
+# Erlang (rebar3, EUnit, Common Test, Dialyzer)
+# rebar.lock is deliberately not ignored: commit it.
+_build/
+_checkouts/
+.rebar3/
+.eunit/
+ebin/
+*.beam
+*.o
+*.plt
+erl_crash.dump
+rebar3.crashdump
+.erlang.cookie
+logs/
+
 # Python
 __pycache__/
 *.py[cod]
