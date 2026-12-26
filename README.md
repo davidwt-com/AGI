@@ -12,6 +12,7 @@ My AGI research and conglomeration of documents, etc.
 - [Innate Capability Implementations](docs/InnateCapabilityImplementations.md): Claude's survey of computing systems, models and benchmarks that implement each innate capability
 - [Innate Abilities Design Preliminaries](docs/InnateAbilitiesDesignPreliminaries.md): Claude's plan of the preliminary steps before designing each innate primitive
 - [Capability Architecture](docs/CapabilityArchitecture.md): Claude's proposal for building each innate ability as a capability project with an upper integration layer and a lower innate-then-learned layer
+- [Object Capability Design](docs/ObjectCapabilityDesign.md): Claude's design proposal for the object capability (checklist §1): pass/fail tests, lower layer and stage plan, core, upper contract, training world and benchmarks
 - [Implementation Language Strategy](docs/ImplementationLanguageStrategy.md): Claude's write-up of David's direction to build in Elixir/Erlang, with Rust for native code and Python only as a stopgap
 - [Milinkovic & Aru: Biological Computationalism (summary)](docs/MilinkovicAruBiologicalComputationalismSummary.md)
 

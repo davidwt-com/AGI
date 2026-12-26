@@ -19,6 +19,7 @@ Current documents:
 - `docs/InnateCapabilityImplementations.md`: Claude's survey of computing implementations (models, systems, benchmarks) of each innate capability
 - `docs/InnateAbilitiesDesignPreliminaries.md`: Claude's plan of the preliminary steps before designing each innate primitive
 - `docs/CapabilityArchitecture.md`: Claude's architecture for capability projects (upper integration layer, lower innate-then-learned layer)
+- `docs/ObjectCapabilityDesign.md`: Claude's design proposal for the object capability (checklist §1), fitted to the capability architecture
 - `docs/ImplementationLanguageStrategy.md`: Claude's write-up of David's language direction (Elixir/Erlang first, Rust for native code, Python as a stopgap, model servers for heavy AI)
 - `docs/MilinkovicAruBiologicalComputationalismSummary.md`: summary of Milinkovic & Aru (2025)
 
